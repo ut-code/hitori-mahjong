@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GameoverRouteImport } from './routes/gameover'
-import { Route as LearnRouteImport } from './routes/learn'
 import { Route as PlayRouteImport } from './routes/play'
 import { Route as ScoreRouteImport } from './routes/score'
+import { Route as LearnRulesRouteImport } from './routes/learn/rules'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,11 +26,6 @@ const GameoverRoute = GameoverRouteImport.update({
   path: '/gameover',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
   path: '/play',
@@ -39,6 +34,11 @@ const PlayRoute = PlayRouteImport.update({
 const ScoreRoute = ScoreRouteImport.update({
   id: '/score',
   path: '/score',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRulesRoute = LearnRulesRouteImport.update({
+  id: '/learn/rules',
+  path: '/learn/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -50,49 +50,50 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gameover': typeof GameoverRoute
-  '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/learn/rules': typeof LearnRulesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/gameover': typeof GameoverRoute
-  '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/learn/rules': typeof LearnRulesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/gameover': typeof GameoverRoute
-  '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/learn/rules': typeof LearnRulesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gameover' | '/learn' | '/play' | '/score' | '/api/auth/$'
+  fullPaths:
+    '/' | '/gameover' | '/play' | '/score' | '/learn/rules' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gameover' | '/learn' | '/play' | '/score' | '/api/auth/$'
+  to: '/' | '/gameover' | '/play' | '/score' | '/learn/rules' | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/gameover'
-    | '/learn'
     | '/play'
     | '/score'
+    | '/learn/rules'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GameoverRoute: typeof GameoverRoute
-  LearnRoute: typeof LearnRoute
   PlayRoute: typeof PlayRoute
   ScoreRoute: typeof ScoreRoute
+  LearnRulesRoute: typeof LearnRulesRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -112,13 +113,6 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof GameoverRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/play': {
       id: '/play'
       path: '/play'
@@ -131,6 +125,13 @@ declare module '@tanstack/solid-router' {
       path: '/score'
       fullPath: '/score'
       preLoaderRoute: typeof ScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/rules': {
+      id: '/learn/rules'
+      path: '/learn/rules'
+      fullPath: '/learn/rules'
+      preLoaderRoute: typeof LearnRulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/$': {
@@ -146,9 +147,9 @@ declare module '@tanstack/solid-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GameoverRoute: GameoverRoute,
-  LearnRoute: LearnRoute,
   PlayRoute: PlayRoute,
   ScoreRoute: ScoreRoute,
+  LearnRulesRoute: LearnRulesRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

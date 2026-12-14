@@ -3,7 +3,7 @@ import { createEffect, For } from "solid-js";
 import BasicRule from "@/lib/components/learn/BasicRule";
 import LocalRule from "@/lib/components/learn/LocalRule";
 
-export const Route = createFileRoute("/learn")({
+export const Route = createFileRoute("/learn/rules")({
   component: Page,
 });
 
@@ -46,7 +46,7 @@ function Page() {
               {(content) => (
                 <li>
                   <Link
-                    to="/learn"
+                    to="/learn/rules"
                     hash={content.id}
                     class={`is-drawer-close:hidden ${
                       currentHash() === content.id ? "text-yellow-400" : ""
