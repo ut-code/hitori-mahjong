@@ -1,7 +1,7 @@
 {
   "name": "hitori-mahjong",
   "private": true,
-  "license": "GPL-3.0-or-later",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "build": "vp build",
