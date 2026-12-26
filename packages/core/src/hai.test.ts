@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { JihaiValue } from "./types/hai";
-import { haiToIndex, indexToHai } from "./hai";
+import { haiToIndex, indexToHai, sortTehai } from "./hai";
+import { tiles } from "./test-tiles";
 
 describe("indexToHai", () => {
   it("converts all valid indexes to tiles and back", () => {
@@ -24,5 +25,17 @@ describe("indexToHai", () => {
       const index = Number(indexText);
       expect(indexToHai(index)).toEqual({ kind: "jihai", value });
     }
+  });
+});
+
+describe("indexToHai bounds", () => {
+  it.each([0, 35])("throws for index %i", (index) => {
+    expect(() => indexToHai(index)).toThrow("invalid index");
+  });
+});
+
+describe("sortTehai", () => {
+  it("orders tiles by suit and value", () => {
+    expect(sortTehai(tiles("1z9s1p5m1m"))).toEqual(tiles("15m1p9s1z"));
   });
 });

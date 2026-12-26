@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { Hai } from "./types/hai";
 import judgeAgari from "./agari";
 import { constructHai, sortTehai } from "./hai";
+import { tiles } from "./test-tiles";
 
 function manzu(v: number): Hai {
   return constructHai("manzu", v);
@@ -94,5 +95,19 @@ describe("judgeAgari", () => {
       manzu(6),
     ]);
     expect(judgeAgari(tehai)).toBe(false);
+  });
+});
+
+describe("judgeAgari with tile notation", () => {
+  it("recognizes repeated sequences and sequences ending on 9", () => {
+    expect(judgeAgari(tiles("112233m456p789s55z"))).toBe(true);
+  });
+
+  it.each([
+    ["a gap inside a sequence", "13m456p789s111z55z9m"],
+    ["a triplet that must be broken into sequences", "1112233m456p78s55z"],
+    ["consecutive honor tiles", "123m456p789s123z55z"],
+  ])("rejects a hand with %s", (_, notation) => {
+    expect(judgeAgari(tiles(notation))).toBe(false);
   });
 });

@@ -24,5 +24,6 @@ jobs:
       - uses: mizchi/mutator@c1a50bc6e04d835b264cab77f0ce855a604f80bb # v0.5.15
         with:
           include: packages/*/src/**/*.ts
+          exclude: packages/*/src/test-tiles.ts
           # On pull_request synchronize, event.before is the previous PR head, so pass it only on push
           since: ${{ github.event_name == 'push' && github.event.before || '' }}
