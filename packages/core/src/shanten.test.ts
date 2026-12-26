@@ -758,6 +758,14 @@ describe("calculateShanten with tile notation", () => {
     });
   });
 
+  it("finds a chiitoitsu wait after discarding from a 14-tile hand", () => {
+    expect(calculateShanten(tiles("1199m55p11s1144z67z"))).toEqual({
+      shanten: 0,
+      isTenpai: true,
+      isAgari: false,
+    });
+  });
+
   it("reports a 14-tile hand that is not tenpai after any discard", () => {
     expect(calculateShanten(tiles("123m456p789s12345z")).isTenpai).toBe(false);
   });

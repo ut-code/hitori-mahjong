@@ -51,17 +51,9 @@
     "reason": "bit = 2^n selects no triplet, the same as bit = 0",
     "where": "packages/core/src/agari.ts:44:23"
   },
-  "mjvesjcwc": {
-    "reason": "a 14-tile hand that is not agari gets the same standard shanten as its best 13-tile discard",
-    "where": "packages/core/src/shanten.ts:43:50"
-  },
   "quxsuopwe7": {
     "reason": "with 14 tiles, four sets and a pair use every tile, so either condition implies the other",
     "where": "packages/core/src/agari-detail.ts:47:61"
-  },
-  "uztdst0kxo": {
-    "reason": "a 14-tile hand that is not agari gets the same standard shanten as its best 13-tile discard",
-    "where": "packages/core/src/shanten.ts:43:25"
   },
   "wd9yh53crv": {
     "reason": "with 14 tiles, seven distinct pairs imply every count is 0 or 2, and vice versa",
