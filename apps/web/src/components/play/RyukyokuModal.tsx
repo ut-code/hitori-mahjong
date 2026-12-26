@@ -8,14 +8,14 @@ type RyukyokuModalProps = {
 export function RyukyokuModal(props: RyukyokuModalProps) {
   return (
     <dialog id="ryukyoku_modal" class="modal" open>
-      <div class="modal-box bg-[#0F2918] border border-yellow-700 text-white">
-        <h3 class="font-bold text-2xl text-yellow-400">流局</h3>
+      <div class="modal-box bg-base-300 border border-accent text-base-content">
+        <h3 class="font-bold text-2xl text-accent">流局</h3>
         <p class="mt-2">
           シャンテン: {props.shanten} / 獲得スコア: +{props.scoreDelta}
         </p>
         <div class="modal-action">
           <button
-            class="btn bg-yellow-600 text-white border-none"
+            class="btn btn-primary"
             type="button"
             disabled={props.pending}
             onClick={() => props.onConfirm()}

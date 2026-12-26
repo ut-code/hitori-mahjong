@@ -102,7 +102,7 @@ function Page() {
   }
 
   return (
-    <div class="min-h-screen bg-[#1A472A] p-3 md:p-4 font-serif text-white flex flex-col">
+    <div class="min-h-screen bg-base-100 p-3 md:p-4 font-serif text-base-content flex flex-col">
       <Show when={isAgari() && gameState().tsumohai}>
         {(tsumohai) => (
           <AgariModal
@@ -145,7 +145,7 @@ function Page() {
           </div>
 
           <div class="w-full md:w-[50.25rem] mx-auto">
-            <h3 class="text-sm md:text-base mb-1 text-yellow-300">手牌</h3>
+            <h3 class="text-sm md:text-base mb-1 text-accent">手牌</h3>
             <TehaiDisplay
               tehai={tehai()}
               tsumohai={gameState().tsumohai}

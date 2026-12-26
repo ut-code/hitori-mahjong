@@ -63,13 +63,13 @@ export function TehaiDisplay(props: TehaiDisplayProps) {
   return (
     <>
       {/* デスクトップ */}
-      <div class="hidden md:flex items-end gap-0 bg-[#0F2918] rounded-md p-2 border border-[#1A472A] w-fit">
+      <div class="hidden md:flex items-end gap-0 bg-base-300 rounded-md p-2 border border-base-100 w-fit">
         {tehaiButtons(0)}
         <div class="ml-1">{tsumoButton("w-10 h-14")}</div>
       </div>
 
       {/* モバイル */}
-      <div class="md:hidden bg-[#0F2918] rounded-md p-2 border border-[#1A472A] w-fit">
+      <div class="md:hidden bg-base-300 rounded-md p-2 border border-base-100 w-fit">
         <div class="grid grid-cols-7 gap-0">{tehaiButtons(0, 7)}</div>
         <div class="grid grid-cols-7 gap-0 mt-1">
           {tehaiButtons(7)}
