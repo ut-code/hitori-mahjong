@@ -53,6 +53,15 @@ cd apps/server
 bun wrangler d1 migrations apply hitori-mahjong-db --remote
 ```
 
+### Preview
+
+PR の Preview は本番とは別の D1 (`hitori-mahjong-preview-db`) を使う。GitHub Actions が Preview を作る前にマイグレーションを当てる。手で当てるときは以下。
+
+```bash
+cd apps/server
+bun wrangler d1 migrations apply hitori-mahjong-preview-db --remote --config wrangler.preview-migrations.jsonc
+```
+
 ## 牌山の seed
 
 `apps/server/scripts/seed-haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。

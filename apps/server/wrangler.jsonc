@@ -18,6 +18,19 @@
   },
   "preview_urls": true,
   "workers_dev": true,
+  // PR previews get their own D1 so preview migrations and test data never touch production
+  "previews": {
+    "vars": {
+      "BETTER_AUTH_URL": "https://mahjong.utcode.net",
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "hitori-mahjong-preview-db",
+        "database_id": "1879b27e-a99f-4fa0-a3e3-a0766e66f06d",
+      },
+    ],
+  },
   "d1_databases": [
     {
       "binding": "DB",
