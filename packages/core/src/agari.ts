@@ -6,9 +6,6 @@ function deleteSyuntsu(remainingTehai: TehaiIndex): number {
   let extractCount = 0;
   for (let kind = 0; kind < 3; kind++) {
     for (let i = 0; i <= 6; i++) {
-      if (extractCount >= 4) {
-        return extractCount;
-      }
       const index = kind * 9 + i;
       while (
         remainingTehai[index] >= 1 &&

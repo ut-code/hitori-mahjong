@@ -164,8 +164,6 @@ function calcShantenForTehai(tehaiIndex: TehaiIndex): number {
       minShanten = currentShanten;
     }
 
-    if (mentsu >= 4) return;
-
     // Find next tile with count > 0
     const startIdx = tehai.findIndex((count) => count > 0);
     if (startIdx === -1) return;
@@ -206,14 +204,11 @@ function calcShantenForTehai(tehaiIndex: TehaiIndex): number {
 
     // Try to form shuntsu
     if (kind < 3 && value <= 6) {
-      const idx1 = kind * 9 + value;
-      const idx2 = kind * 9 + value + 1;
-      const idx3 = kind * 9 + value + 2;
-      if (tehai[idx2] >= 1 && tehai[idx3] >= 1) {
+      if (tehai[startIdx + 1] >= 1 && tehai[startIdx + 2] >= 1) {
         const next = tehai.concat();
-        next[idx1] -= 1;
-        next[idx2] -= 1;
-        next[idx3] -= 1;
+        next[startIdx] -= 1;
+        next[startIdx + 1] -= 1;
+        next[startIdx + 2] -= 1;
         backtrack(next, mentsu + 1, partialMentsu, hasJanto);
       }
     }

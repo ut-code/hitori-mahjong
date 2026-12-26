@@ -22,4 +22,14 @@ describe("buildHintDiscards", () => {
       isAdvanceHint: false,
     });
   });
+
+  it("lists two copies of the same tile only once", () => {
+    const [tsumohai] = tiles("7z");
+    expect(buildHintDiscards(tiles("112m456p789s9m55z3z"), tsumohai, 2).discards).toEqual(
+      ["1m", "2m", "9m", "3z", "7z"].map((notation) => ({
+        hai: tiles(notation)[0],
+        resultingShanten: 2,
+      })),
+    );
+  });
 });
