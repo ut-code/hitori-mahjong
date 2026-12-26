@@ -8,6 +8,7 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
+import type { Furo } from "@hitori-mahjong/core/chinitsu";
 import type { Hai } from "@hitori-mahjong/core/types/hai";
 import { user } from "./auth-schema";
 
@@ -84,6 +85,7 @@ export const chinitsuQuestion = sqliteTable("chinitsu_question", {
   id: text("id").primaryKey(),
   kind: text("kind", { enum: ["machi", "iishanten"] }).notNull(),
   tehai: haiArray("tehai").notNull(),
+  furo: text("furo", { mode: "json" }).$type<Furo[]>().notNull(),
 });
 
 export const chinitsuAnswer = sqliteTable(

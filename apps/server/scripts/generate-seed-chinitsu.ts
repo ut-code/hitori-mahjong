@@ -22,16 +22,16 @@ for (const kind of Object.keys(CHINITSU_TILE_COUNTS) as ChinitsuQuizKind[]) {
   const seen = new Set<string>();
   while (seen.size < QUESTIONS_PER_KIND) {
     const count = counts[seen.size % counts.length];
-    const values = generateChinitsuQuiz(kind, count, random);
-    const key = values.join("");
+    const { tehai: values, furo } = generateChinitsuQuiz(kind, count, random);
+    const key = JSON.stringify({ values, furo });
     if (seen.has(key)) continue;
     seen.add(key);
     const id = `${kind}-${String(seen.size).padStart(3, "0")}`;
     const tehai = JSON.stringify(values.map((value) => ({ kind: "pinzu", value })));
-    rows.push(`('${id}', '${kind}', '${tehai}')`);
+    rows.push(`('${id}', '${kind}', '${tehai}', '${JSON.stringify(furo)}')`);
   }
 }
 
 console.log(
-  `INSERT OR IGNORE INTO chinitsu_question (id, kind, tehai) VALUES\n${rows.join(",\n")};`,
+  `INSERT OR IGNORE INTO chinitsu_question (id, kind, tehai, furo) VALUES\n${rows.join(",\n")};`,
 );

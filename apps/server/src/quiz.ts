@@ -42,11 +42,11 @@ export const quiz = new Hono()
     if (!question) throw new GameError("Question not found", 404);
     if (question.kind !== answer.kind) throw new GameError("Question kind mismatch");
 
-    const values = question.tehai.map((hai) => hai.value as number);
+    const target = { tehai: question.tehai.map((hai) => hai.value as number), furo: question.furo };
     const result =
       answer.kind === "machi"
-        ? { kind: "machi" as const, ...gradeMachi(values, answer.waits) }
-        : { kind: "iishanten" as const, ...gradeIishanten(values, answer.discard) };
+        ? { kind: "machi" as const, ...gradeMachi(target, answer.waits) }
+        : { kind: "iishanten" as const, ...gradeIishanten(target, answer.discard) };
 
     await db.insert(chinitsuAnswer).values({
       userId: c.var.userId,

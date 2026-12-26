@@ -13,5 +13,6 @@ CREATE INDEX `chinitsu_answer_question_id_idx` ON `chinitsu_answer` (`question_i
 CREATE TABLE `chinitsu_question` (
 	`id` text PRIMARY KEY NOT NULL,
 	`kind` text NOT NULL,
-	`tehai` text NOT NULL
+	`tehai` text NOT NULL,
+	`furo` text NOT NULL
 );

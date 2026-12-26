@@ -6,6 +6,7 @@ import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { api } from "@/api";
 import { ensureSession } from "@/auth-client";
 import { HaiImage } from "@/components/play/HaiImage";
+import { FuroView } from "@/components/quiz/FuroView";
 import { fetchOrGoHome } from "@/fetch";
 
 type Question = InferResponseType<typeof api.quiz.chinitsu.start.$post, 200>[number];
@@ -136,24 +137,31 @@ function QuestionView(props: {
         第{props.number}問 / {props.total}・{KIND_LABELS[props.question.kind]}
       </p>
       <p class="mb-3 text-accent">{PROMPTS[props.question.kind]}</p>
-      <div class="bg-base-300 rounded-md p-2 w-fit flex flex-wrap mb-6">
-        <For each={props.question.tehai}>
-          {(hai) => (
-            <Show when={props.question.kind === "iishanten"} fallback={<HaiImage hai={hai} />}>
-              <button
-                type="button"
-                aria-label={`${hai.value} を切る`}
-                disabled={submitting() || result() !== null}
-                onClick={() => submit({ kind: "iishanten", discard: hai.value as number })}
-              >
-                <HaiImage
-                  hai={hai}
-                  class="w-8 h-11 md:w-10 md:h-14 cursor-pointer hover:scale-105 transition-transform"
-                />
-              </button>
-            </Show>
-          )}
-        </For>
+      <div class="flex flex-wrap items-end gap-4 mb-6">
+        <div class="bg-base-300 rounded-md p-2 w-fit flex flex-wrap">
+          <For each={props.question.tehai}>
+            {(hai) => (
+              <Show when={props.question.kind === "iishanten"} fallback={<HaiImage hai={hai} />}>
+                <button
+                  type="button"
+                  aria-label={`${hai.value} を切る`}
+                  disabled={submitting() || result() !== null}
+                  onClick={() => submit({ kind: "iishanten", discard: hai.value as number })}
+                >
+                  <HaiImage
+                    hai={hai}
+                    class="w-8 h-11 md:w-10 md:h-14 cursor-pointer hover:scale-105 transition-transform"
+                  />
+                </button>
+              </Show>
+            )}
+          </For>
+        </div>
+        <Show when={props.question.furo.length > 0}>
+          <div class="bg-base-300 rounded-md p-2">
+            <FuroView furo={props.question.furo} />
+          </div>
+        </Show>
       </div>
 
       <Show when={props.question.kind === "machi" && !result()}>
@@ -270,10 +278,13 @@ function ResultSummary(props: { answered: Answered[]; rates: Rates }) {
                   <td class="p-2">{i() + 1}</td>
                   <td class="p-2">
                     <p class="text-xs text-base-content/70 mb-1">{KIND_LABELS[a.question.kind]}</p>
-                    <div class="flex flex-wrap">
-                      <For each={a.question.tehai}>
-                        {(hai) => <HaiImage hai={hai} class={SMALL_TILE} />}
-                      </For>
+                    <div class="flex flex-wrap items-end gap-2">
+                      <div class="flex flex-wrap">
+                        <For each={a.question.tehai}>
+                          {(hai) => <HaiImage hai={hai} class={SMALL_TILE} />}
+                        </For>
+                      </div>
+                      <FuroView furo={a.question.furo} size="small" />
                     </div>
                   </td>
                   <td class={`p-2 font-bold ${a.result.isCorrect ? "text-success" : "text-error"}`}>

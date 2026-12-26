@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "f10f6b9e-fe9e-4e44-8925-0418cd999ced",
+  "id": "7c9a57cf-0b53-491a-be26-7167bf2044f4",
   "prevId": "92a7db71-e48e-4619-a676-370530e6e241",
   "tables": {
     "chinitsu_answer": {
@@ -100,6 +100,13 @@
         },
         "tehai": {
           "name": "tehai",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "furo": {
+          "name": "furo",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
