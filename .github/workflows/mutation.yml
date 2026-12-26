@@ -25,5 +25,6 @@ jobs:
         with:
           include: packages/*/src/**/*.ts
           exclude: packages/*/src/test-tiles.ts
+          args: --typecheck-tsconfig packages/core/tsconfig.json
           # On pull_request synchronize, event.before is the previous PR head, so pass it only on push
           since: ${{ github.event_name == 'push' && github.event.before || '' }}
