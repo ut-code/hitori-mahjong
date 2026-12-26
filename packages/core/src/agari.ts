@@ -27,10 +27,6 @@ function deleteSyuntsu(remainingTehai: TehaiIndex): number {
 
 type TehaiIndex = number[];
 
-function indexesWhere(counts: TehaiIndex, predicate: (count: number) => boolean): number[] {
-  return counts.flatMap((count, i) => (predicate(count) ? [i] : []));
-}
-
 export default function judgeAgari(tehai: Hai[]) {
   const tehaiIndex: TehaiIndex = Array(34).fill(0);
   for (const hai of tehai) {

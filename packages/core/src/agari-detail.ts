@@ -6,10 +6,6 @@ export type AgariDetail =
   | { type: "standard"; mentsu: Hai[][]; janto: Hai[] }
   | { type: "chiitoitsu"; pairs: Hai[][] };
 
-function indexesWhere(counts: number[], predicate: (count: number) => boolean): number[] {
-  return counts.flatMap((count, i) => (predicate(count) ? [i] : []));
-}
-
 export function getAgariDetail(tehai: Hai[]): AgariDetail | null {
   const tehaiIndex = Array<number>(34).fill(0);
   for (const hai of tehai) {

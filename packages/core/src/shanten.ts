@@ -80,10 +80,6 @@ function validateTehai(tehai: Hai[]): boolean {
   return true;
 }
 
-function indexesWhere(counts: TehaiIndex, predicate: (count: number) => boolean): number[] {
-  return counts.flatMap((count, i) => (predicate(count) ? [i] : []));
-}
-
 function checkAgari(tehaiIndex: TehaiIndex): boolean {
   // Check janto candidates
   const jantoCandidates = indexesWhere(tehaiIndex, (count) => count >= 2);
