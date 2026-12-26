@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/solid-router";
 import { createSignal } from "solid-js";
 import { api } from "@/api";
-import { authClient } from "@/auth-client";
+import { ensureSession } from "@/auth-client";
 
 export const Route = createFileRoute("/")({
   component: Page,
@@ -15,10 +15,7 @@ function Page() {
     if (starting()) return;
     setStarting(true);
     try {
-      const session = await authClient.getSession();
-      if (!session?.data?.user) {
-        await authClient.signIn.anonymous();
-      }
+      await ensureSession();
       await api.game.start.$post();
       await navigate({ to: "/play" });
     } finally {
@@ -28,7 +25,7 @@ function Page() {
 
   return (
     <div class="h-screen w-screen bg-[#1A472A] font-serif text-white relative flex justify-center">
-      <h1 class="absolute top-1/3 text-center font-bold text-4xl tracking-widest">一人麻雀</h1>
+      <h1 class="absolute top-1/3 text-center font-bold text-4xl tracking-widest">一人雀荘</h1>
       <div class="absolute top-1/2 flex flex-col md:flex-row items-center space-y-4 md:space-x-4 md:space-y-0">
         <button
           onClick={handlePlay}
@@ -36,8 +33,16 @@ function Page() {
           disabled={starting()}
           class="bg-yellow-600 rounded text-sm w-full md:w-30 h-10 transition-transform duration-150 hover:scale-105 text-white"
         >
-          プレイ
+          一人麻雀
         </button>
+        <Link
+          to="/quiz/chinitsu"
+          search={{ kind: "machi" }}
+          preload={false}
+          class="bg-yellow-600 rounded text-sm w-full md:w-30 h-10 flex items-center justify-center transition-transform duration-150 hover:scale-105 text-white"
+        >
+          清一色クイズ
+        </Link>
         <Link
           to="/learn"
           class="bg-yellow-600 rounded text-sm w-full md:w-30 h-10 flex items-center justify-center transition-transform duration-150 hover:scale-105 text-white"

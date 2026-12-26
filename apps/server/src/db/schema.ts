@@ -79,3 +79,24 @@ export const kyoku = sqliteTable(
     ),
   ],
 );
+
+export const chinitsuQuiz = sqliteTable(
+  "chinitsu_quiz",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: ["machi", "iishanten"] }).notNull(),
+    tehai: haiArray("tehai").notNull(),
+    answer: text("answer", { mode: "json" }).$type<number[]>(),
+    isCorrect: integer("is_correct", { mode: "boolean" }),
+    createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+    answeredAt: integer("answered_at", { mode: "timestamp" }),
+  },
+  (table) => [index("chinitsu_quiz_user_id_idx").on(table.userId, table.kind)],
+);

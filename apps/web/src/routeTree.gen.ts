@@ -14,6 +14,7 @@ import { Route as GameoverRouteImport } from './routes/gameover'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as PlayRouteImport } from './routes/play'
 import { Route as ScoreRouteImport } from './routes/score'
+import { Route as QuizChinitsuRouteImport } from './routes/quiz/chinitsu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ScoreRoute = ScoreRouteImport.update({
   path: '/score',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizChinitsuRoute = QuizChinitsuRouteImport.update({
+  id: '/quiz/chinitsu',
+  path: '/quiz/chinitsu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/quiz/chinitsu': typeof QuizChinitsuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/quiz/chinitsu': typeof QuizChinitsuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/learn': typeof LearnRoute
   '/play': typeof PlayRoute
   '/score': typeof ScoreRoute
+  '/quiz/chinitsu': typeof QuizChinitsuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/gameover' | '/learn' | '/play' | '/score'
+  fullPaths:
+    '/' | '/gameover' | '/learn' | '/play' | '/score' | '/quiz/chinitsu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/gameover' | '/learn' | '/play' | '/score'
-  id: '__root__' | '/' | '/gameover' | '/learn' | '/play' | '/score'
+  to: '/' | '/gameover' | '/learn' | '/play' | '/score' | '/quiz/chinitsu'
+  id:
+    | '__root__'
+    | '/'
+    | '/gameover'
+    | '/learn'
+    | '/play'
+    | '/score'
+    | '/quiz/chinitsu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   LearnRoute: typeof LearnRoute
   PlayRoute: typeof PlayRoute
   ScoreRoute: typeof ScoreRoute
+  QuizChinitsuRoute: typeof QuizChinitsuRoute
 }
 
 declare module '@tanstack/solid-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof ScoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz/chinitsu': {
+      id: '/quiz/chinitsu'
+      path: '/quiz/chinitsu'
+      fullPath: '/quiz/chinitsu'
+      preLoaderRoute: typeof QuizChinitsuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnRoute: LearnRoute,
   PlayRoute: PlayRoute,
   ScoreRoute: ScoreRoute,
+  QuizChinitsuRoute: QuizChinitsuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
