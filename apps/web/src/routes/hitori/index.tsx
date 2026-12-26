@@ -26,7 +26,7 @@ function Page() {
 
   return (
     <MenuPage
-      title="一人麻雀"
+      title="実践"
       footer={
         <Link to="/" class="absolute bottom-8 link text-sm">
           ホームに戻る

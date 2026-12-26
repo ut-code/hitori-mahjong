@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
 function Page() {
   return (
     <MenuPage
-      title="一人雀荘"
+      title="一人麻雀"
       footer={
         <div class="absolute bottom-4 flex gap-4">
           <a href="https://utcode.net" target="_blank" rel="noopener noreferrer">
@@ -25,7 +25,7 @@ function Page() {
       }
     >
       <Link to="/hitori" class={MENU_BUTTON_CLASS}>
-        一人麻雀
+        実践
       </Link>
       <Link to="/quiz/chinitsu" preload={false} class={MENU_BUTTON_CLASS}>
         清一色クイズ
