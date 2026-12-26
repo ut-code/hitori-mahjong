@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { JihaiValue } from "./types/hai";
-import { haiToIndex, indexToHai, sortTehai } from "./hai";
+import { constructHai, haiToIndex, indexToHai, sortTehai } from "./hai";
 import { tiles } from "./test-tiles";
 
 describe("indexToHai", () => {
@@ -37,5 +37,15 @@ describe("indexToHai bounds", () => {
 describe("sortTehai", () => {
   it("orders tiles by suit and value", () => {
     expect(sortTehai(tiles("1z9s1p5m1m"))).toEqual(tiles("15m1p9s1z"));
+  });
+});
+
+describe("constructHai", () => {
+  it("rejects a suit tile with an honor value", () => {
+    expect(() => constructHai("manzu", "ton")).toThrow("suhai requires number");
+  });
+
+  it("rejects an honor tile with a number", () => {
+    expect(() => constructHai("jihai", 1)).toThrow("jihai requires JihaiValue");
   });
 });
