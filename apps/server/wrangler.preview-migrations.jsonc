@@ -1,0 +1,15 @@
+// Previews cannot run D1 migrations from the previews block, so this file points `wrangler d1 migrations` at the preview database
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "hitori-mahjong",
+  "account_id": "4bd6f8a7a6ae9e00fa2d32eb8c65ad97",
+  "compatibility_date": "2025-04-04",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hitori-mahjong-preview-db",
+      "database_id": "1879b27e-a99f-4fa0-a3e3-a0766e66f06d",
+      "migrations_dir": "./drizzle",
+    },
+  ],
+}

@@ -39,7 +39,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         working-directory: apps/web
         run: bunx wrangler deploy
-      # PR は本番に切り替えずにバージョンだけ上げ、PR ごとのプレビュー URL を発行する
+      # 本番の D1 に触れないよう、PR は preview 用の D1 にマイグレーションを当ててから Preview を作る
+      - if: github.event_name == 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: apps/server
+        run: bunx wrangler d1 migrations apply hitori-mahjong-preview-db --remote --config wrangler.preview-migrations.jsonc
       - id: deploy
         if: github.event_name == 'pull_request'
         env:
@@ -49,9 +55,9 @@ jobs:
         # tee に渡すと wrangler が失敗しても成功扱いになるため、pipefail で失敗を拾う
         run: |
           set -o pipefail
-          bunx wrangler versions upload --preview-alias "pr-${{ github.event.pull_request.number }}" | tee out.log
-          echo "url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' out.log | grep -v '^https://pr-' | head -1)" >> "$GITHUB_OUTPUT"
-          echo "alias=$(grep -oE 'https://pr-[a-z0-9.-]+\.workers\.dev' out.log | head -1)" >> "$GITHUB_OUTPUT"
+          bunx wrangler preview --name "pr-${{ github.event.pull_request.number }}" | tee out.log
+          echo "url=$(grep -oP 'Unique Deployment URL: \K\S+' out.log)" >> "$GITHUB_OUTPUT"
+          echo "alias=$(grep -oP '^Preview URL: \K\S+' out.log)" >> "$GITHUB_OUTPUT"
       - if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
