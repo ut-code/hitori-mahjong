@@ -1,5 +1,6 @@
 import type { Hai } from "./types/hai";
 import { haiToIndex } from "./hai";
+import { indexesWhere } from "./tehai-index";
 
 type TehaiIndex = number[];
 
@@ -37,16 +38,12 @@ export function calculateShanten(tehai: Hai[]): ShantenResult {
 
     // For 14 tiles, try removing each tile and calculate shanten for the remaining 13
     // Return the minimum shanten (best case after discard)
-    let minShanten = 13; // Maximum possible
-    for (let i = 0; i < 14; i++) {
-      const tehai13 = tehai.filter((_, idx) => idx !== i);
-      const standardShanten = calcStandardShanten(tehai13);
-      const chiitoiShanten = calcChiitoiShanten(tehai13);
-      const shanten = Math.min(standardShanten, chiitoiShanten);
-      if (shanten < minShanten) {
-        minShanten = shanten;
-      }
-    }
+    const minShanten = Math.min(
+      ...tehai.map((_, i) => {
+        const tehai13 = tehai.filter((_, idx) => idx !== i);
+        return Math.min(calcStandardShanten(tehai13), calcChiitoiShanten(tehai13));
+      }),
+    );
 
     return {
       shanten: minShanten,
@@ -83,35 +80,29 @@ function validateTehai(tehai: Hai[]): boolean {
   return true;
 }
 
+function indexesWhere(counts: TehaiIndex, predicate: (count: number) => boolean): number[] {
+  return counts.flatMap((count, i) => (predicate(count) ? [i] : []));
+}
+
 function checkAgari(tehaiIndex: TehaiIndex): boolean {
   // Check janto candidates
-  const jantoCandidates: number[] = [];
-  for (let i = 0; i < tehaiIndex.length; i++) {
-    if (tehaiIndex[i] >= 2) {
-      jantoCandidates.push(i);
-    }
-  }
+  const jantoCandidates = indexesWhere(tehaiIndex, (count) => count >= 2);
 
   for (const janto of jantoCandidates) {
     const tehaiCopy = tehaiIndex.concat();
     tehaiCopy[janto] -= 2;
 
-    const koutsuCandidates: number[] = [];
-    for (let i = 0; i < tehaiCopy.length; i++) {
-      if (tehaiCopy[i] >= 3) {
-        koutsuCandidates.push(i);
-      }
-    }
+    const koutsuCandidates = indexesWhere(tehaiCopy, (count) => count >= 3);
 
     for (let bit = 0; bit < 1 << koutsuCandidates.length; bit++) {
       const tehaiWithoutJanto = tehaiCopy.concat();
       let extractCount = 0;
-      for (let i = 0; i < koutsuCandidates.length; i++) {
+      koutsuCandidates.forEach((candidate, i) => {
         if (bit & (1 << i)) {
-          tehaiWithoutJanto[koutsuCandidates[i]] -= 3;
+          tehaiWithoutJanto[candidate] -= 3;
           extractCount += 1;
         }
-      }
+      });
       extractCount += deleteSyuntsu(tehaiWithoutJanto);
       if (extractCount === 4) {
         return true;
@@ -130,9 +121,6 @@ function deleteSyuntsu(remainingTehai: TehaiIndex): number {
   let extractCount = 0;
   for (let kind = 0; kind < 3; kind++) {
     for (let i = 0; i <= 6; i++) {
-      if (extractCount >= 4) {
-        return extractCount;
-      }
       const index = kind * 9 + i;
       while (
         remainingTehai[index] >= 1 &&
@@ -183,13 +171,7 @@ function calcShantenForTehai(tehaiIndex: TehaiIndex): number {
     if (mentsu >= 4) return;
 
     // Find next tile with count > 0
-    let startIdx = -1;
-    for (let i = 0; i < 34; i++) {
-      if (tehai[i] > 0) {
-        startIdx = i;
-        break;
-      }
-    }
+    const startIdx = tehai.findIndex((count) => count > 0);
     if (startIdx === -1) return;
 
     // Try to form koutsu
@@ -231,7 +213,7 @@ function calcShantenForTehai(tehaiIndex: TehaiIndex): number {
       const idx1 = kind * 9 + value;
       const idx2 = kind * 9 + value + 1;
       const idx3 = kind * 9 + value + 2;
-      if (tehai[idx1] >= 1 && tehai[idx2] >= 1 && tehai[idx3] >= 1) {
+      if (tehai[idx2] >= 1 && tehai[idx3] >= 1) {
         const next = tehai.concat();
         next[idx1] -= 1;
         next[idx2] -= 1;

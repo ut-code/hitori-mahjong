@@ -1,5 +1,6 @@
 import type { Hai } from "./types/hai";
 import { haiToIndex } from "./hai";
+import { indexesWhere } from "./tehai-index";
 
 function deleteSyuntsu(remainingTehai: TehaiIndex): number {
   let extractCount = 0;
@@ -26,6 +27,10 @@ function deleteSyuntsu(remainingTehai: TehaiIndex): number {
 
 type TehaiIndex = number[];
 
+function indexesWhere(counts: TehaiIndex, predicate: (count: number) => boolean): number[] {
+  return counts.flatMap((count, i) => (predicate(count) ? [i] : []));
+}
+
 export default function judgeAgari(tehai: Hai[]) {
   const tehaiIndex: TehaiIndex = Array(34).fill(0);
   for (const hai of tehai) {
@@ -33,35 +38,25 @@ export default function judgeAgari(tehai: Hai[]) {
   }
 
   // 雀頭を探す
-  const jantoCandidates: number[] = [];
-  for (let i = 0; i < tehaiIndex.length; i++) {
-    if (tehaiIndex[i] >= 2) {
-      jantoCandidates.push(i);
-    }
-  }
+  const jantoCandidates = indexesWhere(tehaiIndex, (count) => count >= 2);
 
   for (const janto of jantoCandidates) {
     const tehaiCopy = tehaiIndex.concat();
     tehaiCopy[janto] -= 2;
 
     // 刻子を探す
-    const koutsuCandidates: number[] = [];
-    for (let i = 0; i < tehaiCopy.length; i++) {
-      if (tehaiCopy[i] >= 3) {
-        koutsuCandidates.push(i);
-      }
-    }
+    const koutsuCandidates = indexesWhere(tehaiCopy, (count) => count >= 3);
 
     // 刻子を選ぶ
     for (let bit = 0; bit < 1 << koutsuCandidates.length; bit++) {
       const tehaiWithoutJanto = tehaiCopy.concat();
       let extractCount = 0;
-      for (let i = 0; i < koutsuCandidates.length; i++) {
+      koutsuCandidates.forEach((candidate, i) => {
         if (bit & (1 << i)) {
-          tehaiWithoutJanto[koutsuCandidates[i]] -= 3;
+          tehaiWithoutJanto[candidate] -= 3;
           extractCount += 1;
         }
-      }
+      });
       extractCount += deleteSyuntsu(tehaiWithoutJanto);
       if (extractCount === 4) {
         return true;
