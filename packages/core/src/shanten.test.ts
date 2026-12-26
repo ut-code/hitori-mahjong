@@ -731,8 +731,15 @@ describe("calculateShanten with tile notation", () => {
     expect(calculateShanten(tiles("79m123p456p789s11z")).shanten).toBe(0);
   });
 
-  it("caps partial sets by the number of missing sets", () => {
-    expect(calculateShanten(tiles("12m45m78m12p45p78p1s")).shanten).toBe(4);
+  it.each([
+    ["12m45m78m12p45p78p1s", 4],
+    ["123m456m12p45p78p1s", 2],
+  ])("caps partial sets by the number of missing sets in %s", (notation, shanten) => {
+    expect(calculateShanten(tiles(notation)).shanten).toBe(shanten);
+  });
+
+  it("does not take a triplet when the tiles are needed for sequences", () => {
+    expect(calculateShanten(tiles("122333445m789s55z")).isAgari).toBe(true);
   });
 
   it("reports a winning 14-tile hand as agari, not tenpai", () => {
@@ -755,10 +762,14 @@ describe("calculateShanten with tile notation", () => {
     expect(calculateShanten(tiles("123m456p789s12345z")).isTenpai).toBe(false);
   });
 
-  it.each(["13m456p789s111z55z9m", "1112233m456p78s55z", "123m456p789s123z55z"])(
-    "does not treat %s as agari",
-    (notation) => {
-      expect(calculateShanten(tiles(notation)).isAgari).toBe(false);
-    },
-  );
+  it.each([
+    "13m456p789s111z55z9m",
+    "1112233m456p78s55z",
+    "123m456p789s123z55z",
+    "12233m456p789s55z9m",
+    "11233m456p789s55z9m",
+    "11223m456p789s55z9m",
+  ])("does not treat %s as agari", (notation) => {
+    expect(calculateShanten(tiles(notation)).isAgari).toBe(false);
+  });
 });

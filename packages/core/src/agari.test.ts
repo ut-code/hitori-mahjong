@@ -103,10 +103,17 @@ describe("judgeAgari with tile notation", () => {
     expect(judgeAgari(tiles("112233m456p789s55z"))).toBe(true);
   });
 
+  it("does not take a triplet when the tiles are needed for sequences", () => {
+    expect(judgeAgari(tiles("122333445m789s55z"))).toBe(true);
+  });
+
   it.each([
     ["a gap inside a sequence", "13m456p789s111z55z9m"],
     ["a triplet that must be broken into sequences", "1112233m456p78s55z"],
     ["consecutive honor tiles", "123m456p789s123z55z"],
+    ["a sequence that would reuse its first tile", "12233m456p789s55z9m"],
+    ["a sequence that would reuse its middle tile", "11233m456p789s55z9m"],
+    ["a sequence that would reuse its last tile", "11223m456p789s55z9m"],
   ])("rejects a hand with %s", (_, notation) => {
     expect(judgeAgari(tiles(notation))).toBe(false);
   });

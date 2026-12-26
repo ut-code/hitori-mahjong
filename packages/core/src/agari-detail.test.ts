@@ -19,6 +19,14 @@ describe("getAgariDetail", () => {
     });
   });
 
+  it("leaves a triplet unbroken only when sequences cannot use it", () => {
+    expect(getAgariDetail(tiles("122333445m789s55z"))).toEqual({
+      type: "standard",
+      mentsu: [tiles("123m"), tiles("234m"), tiles("345m"), tiles("789s")],
+      janto: tiles("55z"),
+    });
+  });
+
   it("returns seven pairs as chiitoitsu", () => {
     expect(getAgariDetail(tiles("1199m55p11s114477z"))).toEqual({
       type: "chiitoitsu",
