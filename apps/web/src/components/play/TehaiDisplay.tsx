@@ -22,7 +22,10 @@ function HaiButton(props: {
       type="button"
       aria-label={`${props.label} ${props.hai.kind} ${props.hai.value}`}
       disabled={props.disabled}
-      onClick={() => props.onClick()}
+      onClick={(event) => {
+        if (event.detail > 1) return;
+        props.onClick();
+      }}
     >
       <HaiImage
         hai={props.hai}
