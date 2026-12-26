@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Hai, JihaiValue } from "./types/hai";
 import { constructHai } from "./hai";
-import { calculateShanten } from "./shanten";
+import { calculateShanten, shantenLabel } from "./shanten";
+import { tiles } from "./test-tiles";
 
 // Helper to create suhai tiles
 function manzu(value: number): Hai {
@@ -710,5 +711,84 @@ describe("calculateShanten", () => {
       expect(result.isTenpai).toBe(true);
       expect(result.shanten).toBe(0);
     });
+  });
+});
+
+describe("calculateShanten with tile notation", () => {
+  it("does not count three consecutive honor tiles as a sequence", () => {
+    expect(calculateShanten(tiles("123m456p789s123z5z")).shanten).toBe(2);
+  });
+
+  it("does not count two consecutive honor tiles as a partial sequence", () => {
+    expect(calculateShanten(tiles("123m456p789s55z12z")).shanten).toBe(1);
+  });
+
+  it("does not count tiles across suits as a partial sequence", () => {
+    expect(calculateShanten(tiles("9m1p234p567p789s11z")).shanten).toBe(1);
+  });
+
+  it("counts a kanchan wait on 7 and 9", () => {
+    expect(calculateShanten(tiles("79m123p456p789s11z")).shanten).toBe(0);
+  });
+
+  it.each([
+    ["12m45m78m12p45p78p1s", 4],
+    ["123m456m12p45p78p1s", 2],
+  ])("caps partial sets by the number of missing sets in %s", (notation, shanten) => {
+    expect(calculateShanten(tiles(notation)).shanten).toBe(shanten);
+  });
+
+  it("does not take a triplet when the tiles are needed for sequences", () => {
+    expect(calculateShanten(tiles("122333445m789s55z")).isAgari).toBe(true);
+  });
+
+  it("reports a winning 14-tile hand as agari, not tenpai", () => {
+    expect(calculateShanten(tiles("112233m456p789s55z"))).toEqual({
+      shanten: -1,
+      isTenpai: false,
+      isAgari: true,
+    });
+  });
+
+  it("uses the best discard of a 14-tile hand even when it is not the last tile", () => {
+    expect(calculateShanten(tiles("1z55z123m456p789p4s3s"))).toEqual({
+      shanten: 0,
+      isTenpai: true,
+      isAgari: false,
+    });
+  });
+
+  it("finds a chiitoitsu wait after discarding from a 14-tile hand", () => {
+    expect(calculateShanten(tiles("1199m55p11s1144z67z"))).toEqual({
+      shanten: 0,
+      isTenpai: true,
+      isAgari: false,
+    });
+  });
+
+  it("reports a 14-tile hand that is not tenpai after any discard", () => {
+    expect(calculateShanten(tiles("123m456p789s12345z")).isTenpai).toBe(false);
+  });
+
+  it.each([
+    "13m456p789s111z55z9m",
+    "1112233m456p78s55z",
+    "123m456p789s123z55z",
+    "12233m456p789s55z9m",
+    "11233m456p789s55z9m",
+    "11223m456p789s55z9m",
+  ])("does not treat %s as agari", (notation) => {
+    expect(calculateShanten(tiles(notation)).isAgari).toBe(false);
+  });
+});
+
+describe("shantenLabel", () => {
+  it.each([
+    [-1, "和了"],
+    [0, "テンパイ"],
+    [1, "1シャンテン"],
+    [3, "3シャンテン"],
+  ])("labels %i as %s", (shanten, label) => {
+    expect(shantenLabel(shanten)).toBe(label);
   });
 });

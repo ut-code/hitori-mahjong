@@ -1,4 +1,5 @@
 import { haiToIndex, indexToHai } from "./hai";
+import { indexesWhere } from "./tehai-index";
 import type { Hai } from "./types/hai";
 
 export type AgariDetail =
@@ -11,38 +12,25 @@ export function getAgariDetail(tehai: Hai[]): AgariDetail | null {
     tehaiIndex[haiToIndex(hai) - 1] += 1;
   }
 
-  const pairIndexes: number[] = [];
-  for (let i = 0; i < tehaiIndex.length; i++) {
-    if (tehaiIndex[i] >= 2) pairIndexes.push(i);
-  }
+  const pairIndexes = indexesWhere(tehaiIndex, (count) => count >= 2);
 
   for (const jantoIndex of pairIndexes) {
     const withoutJanto = tehaiIndex.concat();
     withoutJanto[jantoIndex] -= 2;
 
-    const koutsuCandidates: number[] = [];
-    for (let i = 0; i < withoutJanto.length; i++) {
-      if (withoutJanto[i] >= 3) koutsuCandidates.push(i);
-    }
+    const koutsuCandidates = indexesWhere(withoutJanto, (count) => count >= 3);
 
     for (let bit = 0; bit < 1 << koutsuCandidates.length; bit++) {
       const remaining = withoutJanto.concat();
       const mentsu: Hai[][] = [];
-      let isValid = true;
 
-      for (let i = 0; i < koutsuCandidates.length; i++) {
+      koutsuCandidates.forEach((idx, i) => {
         if (bit & (1 << i)) {
-          const idx = koutsuCandidates[i];
           remaining[idx] -= 3;
-          if (remaining[idx] < 0) {
-            isValid = false;
-            break;
-          }
           const tile = indexToHai(idx + 1);
           mentsu.push([tile, tile, tile]);
         }
-      }
-      if (!isValid) continue;
+      });
 
       for (let kind = 0; kind < 3; kind++) {
         for (let i = 0; i <= 6; i++) {

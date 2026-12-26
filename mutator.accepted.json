@@ -1,0 +1,62 @@
+{
+  "103opao4git": {
+    "reason": "bit = 2^n selects no triplet, the same as bit = 0",
+    "where": "packages/core/src/shanten.ts:93:23"
+  },
+  "1k107mtujan": {
+    "reason": "a sequence taken with a missing tile leaves a negative count, which the all-zero check rejects",
+    "where": "packages/core/src/agari-detail.ts:38:41"
+  },
+  "1lb9y1e0yw4": {
+    "reason": "with 14 tiles, four sets and a pair use every tile, so either condition implies the other",
+    "where": "packages/core/src/agari-detail.ts:47:44"
+  },
+  "1m6djk2powu": {
+    "reason": "with 14 tiles, seven distinct pairs imply every count is 0 or 2, and vice versa",
+    "where": "packages/core/src/agari-detail.ts:54:63"
+  },
+  "1mm0wcs4847": {
+    "reason": "with 14 tiles, four sets and a pair use every tile, so either condition implies the other",
+    "where": "packages/core/src/agari-detail.ts:47:11"
+  },
+  "1xvq5frs0dm": {
+    "reason": "assigning an equal minimum changes nothing",
+    "where": "packages/core/src/shanten.ts:163:9"
+  },
+  "229gilamhs1": {
+    "reason": "a sequence taken with a missing tile leaves a negative count, which the all-zero check rejects",
+    "where": "packages/core/src/agari-detail.ts:38:68"
+  },
+  "23xdx0ahc79": {
+    "reason": "with 14 tiles, seven distinct pairs imply every count is 0 or 2, and vice versa",
+    "where": "packages/core/src/agari-detail.ts:54:46"
+  },
+  "3czuhgnvr6": {
+    "reason": "with 14 tiles, four sets and a pair use every tile, so either condition implies the other",
+    "where": "packages/core/src/agari-detail.ts:47:11"
+  },
+  "8cs2sqwr6u": {
+    "reason": "bit = 2^n selects no triplet, the same as bit = 0",
+    "where": "packages/core/src/agari-detail.ts:23:23"
+  },
+  "8ejyz05i9z": {
+    "reason": "overwriting a key stores an equal value and keeps the first insertion order",
+    "where": "packages/core/src/hints.ts:14:9"
+  },
+  "bv35dw66k5": {
+    "reason": "with 14 tiles, seven distinct pairs imply every count is 0 or 2, and vice versa",
+    "where": "packages/core/src/agari-detail.ts:54:7"
+  },
+  "dru8wuc6l9": {
+    "reason": "bit = 2^n selects no triplet, the same as bit = 0",
+    "where": "packages/core/src/agari.ts:44:23"
+  },
+  "quxsuopwe7": {
+    "reason": "with 14 tiles, four sets and a pair use every tile, so either condition implies the other",
+    "where": "packages/core/src/agari-detail.ts:47:61"
+  },
+  "wd9yh53crv": {
+    "reason": "with 14 tiles, seven distinct pairs imply every count is 0 or 2, and vice versa",
+    "where": "packages/core/src/agari-detail.ts:54:7"
+  }
+}
