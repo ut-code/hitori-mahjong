@@ -14,8 +14,8 @@
 ## 構成
 
 ```
-apps/web/       Solid の SPA。vite.config.ts と wrangler.jsonc もここ
-apps/server/    Hono の API (/api/*)。D1 のスキーマとマイグレーションもここ
+apps/web/       Solid の SPA
+apps/server/    Hono の API (/api/*)。wrangler.jsonc、D1 のスキーマとマイグレーションもここ
 packages/core/  和了・点数・向聴などの純粋な計算
 proxy/          mahjong.utcode.net から本体 Worker への中継
 ```
@@ -23,7 +23,7 @@ proxy/          mahjong.utcode.net から本体 Worker への中継
 ## 開発
 
 ```bash
-cp .env.example apps/web/.dev.vars
+cp .env.example apps/server/.dev.vars
 bun install
 bun dev
 ```
@@ -49,7 +49,7 @@ bunx auth generate --output ./apps/server/src/db/auth-schema.ts --adapter drizzl
 main への push で GitHub Actions がデプロイ前に適用する。手で当てるときは以下。
 
 ```bash
-cd apps/web
+cd apps/server
 bun wrangler d1 migrations apply hitori-mahjong-db --remote
 ```
 
@@ -58,6 +58,6 @@ bun wrangler d1 migrations apply hitori-mahjong-db --remote
 `apps/server/scripts/haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。
 
 ```bash
-cd apps/web
-bun wrangler d1 execute hitori-mahjong-db --remote --file ../server/scripts/haiyama.sql
+cd apps/server
+bun wrangler d1 execute hitori-mahjong-db --remote --file scripts/haiyama.sql
 ```

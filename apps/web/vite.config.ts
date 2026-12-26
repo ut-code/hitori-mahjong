@@ -12,6 +12,9 @@ export default defineConfig({
     tanstackRouter({ target: "solid", autoCodeSplitting: true }),
     solid(),
     tailwindcss(),
-    cloudflare(),
+    cloudflare({
+      configPath: "../server/wrangler.jsonc",
+      persistState: { path: "../server/.wrangler/state" },
+    }),
   ],
 });

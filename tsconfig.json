@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["proxy", "vite.config.ts", "apps/web/worker-configuration.d.ts"],
+  "include": ["proxy", "vite.config.ts", "apps/server/worker-configuration.d.ts"],
   "compilerOptions": {
     "types": ["node"]
   }

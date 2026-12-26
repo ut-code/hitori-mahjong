@@ -5,7 +5,7 @@
   "account_id": "4bd6f8a7a6ae9e00fa2d32eb8c65ad97",
   "compatibility_date": "2025-04-04",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "../server/src/index.ts",
+  "main": "./src/index.ts",
   "assets": {
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"],
@@ -23,7 +23,7 @@
       "binding": "DB",
       "database_name": "hitori-mahjong-db",
       "database_id": "123c937c-ccce-4855-8bef-da96fd76e8b9",
-      "migrations_dir": "../server/drizzle",
+      "migrations_dir": "./drizzle",
     },
   ],
 }

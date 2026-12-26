@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const D1_DIR = "../web/.wrangler/state/v3/d1/miniflare-D1DatabaseObject";
+const D1_DIR = ".wrangler/state/v3/d1/miniflare-D1DatabaseObject";
 
 export function findLocalD1Database(): string | null {
   try {
