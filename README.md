@@ -70,3 +70,13 @@ bun wrangler d1 migrations apply hitori-mahjong-preview-db --remote --config wra
 cd apps/server
 bun wrangler d1 execute hitori-mahjong-db --remote --file scripts/seed-haiyama.sql
 ```
+
+## 清一色クイズの seed
+
+`apps/server/scripts/seed-chinitsu.sql` は清一色クイズの問題です。`scripts/generate-seed-chinitsu.ts` で生成します。生成は乱数のシードが固定なので、何度実行しても同じ問題になります。`INSERT OR IGNORE` なので、すでに入っている環境に流しても重複しません。
+
+```bash
+cd apps/server
+bun scripts/generate-seed-chinitsu.ts > scripts/seed-chinitsu.sql
+bun wrangler d1 execute hitori-mahjong-db --remote --file scripts/seed-chinitsu.sql
+```

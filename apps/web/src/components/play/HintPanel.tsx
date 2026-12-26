@@ -26,26 +26,26 @@ export function HintPanel(props: HintPanelProps) {
         <button
           type="button"
           onClick={() => props.onToggle()}
-          class="btn btn-xs bg-yellow-600 text-white border-none h-6 min-h-0 px-3"
+          class="btn btn-xs btn-primary h-6 min-h-0 px-3"
           disabled={props.isHintCalculating}
         >
           {props.showHints ? "ヒントを隠す" : "ヒントを表示"}
         </button>
         <Show when={props.showHints && !props.isHintCalculating && hasAnyHints()}>
-          <span class="text-sm md:text-base text-yellow-300">
+          <span class="text-sm md:text-base text-accent">
             {shantenLabel(props.hintDiscards[0].resultingShanten)}
             {props.isAdvanceHint ? "に進む打牌" : "を維持する打牌"}
           </span>
         </Show>
       </div>
       <Show when={status()}>
-        {(text) => <p class="text-sm md:text-base mb-1 text-yellow-300">{text()}</p>}
+        {(text) => <p class="text-sm md:text-base mb-1 text-accent">{text()}</p>}
       </Show>
-      <div class="bg-[#0F2918] rounded-lg p-1 border border-[#1A472A] w-full h-[3.875rem] md:h-auto md:min-h-44">
+      <div class="bg-base-300 rounded-lg p-1 border border-base-100 w-full h-[3.875rem] md:h-auto md:min-h-44">
         <div class="h-full min-w-0 overflow-x-auto overflow-y-hidden flex items-center gap-0">
           <Switch>
             <Match when={status()}>
-              {(text) => <p class="text-sm md:text-base text-yellow-300">{text()}</p>}
+              {(text) => <p class="text-sm md:text-base text-accent">{text()}</p>}
             </Match>
             <Match when={props.showHints}>
               <div class="flex gap-0 shrink-0">

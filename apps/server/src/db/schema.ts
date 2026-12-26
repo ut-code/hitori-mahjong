@@ -8,6 +8,7 @@ import {
   sqliteTable,
   text,
 } from "drizzle-orm/sqlite-core";
+import type { Furo } from "@hitori-mahjong/core/chinitsu";
 import type { Hai } from "@hitori-mahjong/core/types/hai";
 import { user } from "./auth-schema";
 
@@ -78,4 +79,32 @@ export const kyoku = sqliteTable(
       sql`(${table.didAgari} = false) OR (${table.didAgari} = true AND ${table.agariJunme} IS NOT NULL)`,
     ),
   ],
+);
+
+export const chinitsuQuestion = sqliteTable("chinitsu_question", {
+  id: text("id").primaryKey(),
+  kind: text("kind", { enum: ["machi", "iishanten"] }).notNull(),
+  tehai: haiArray("tehai").notNull(),
+  furo: text("furo", { mode: "json" }).$type<Furo[]>().notNull(),
+});
+
+export const chinitsuAnswer = sqliteTable(
+  "chinitsu_answer",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    questionId: text("question_id")
+      .notNull()
+      .references(() => chinitsuQuestion.id, { onDelete: "cascade" }),
+    answer: text("answer", { mode: "json" }).$type<number[]>().notNull(),
+    isCorrect: integer("is_correct", { mode: "boolean" }).notNull(),
+    answeredAt: integer("answered_at", { mode: "timestamp" })
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index("chinitsu_answer_question_id_idx").on(table.questionId)],
 );

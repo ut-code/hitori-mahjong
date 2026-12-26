@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import type { Hai } from "@hitori-mahjong/core/types/hai";
 import { HaiImage } from "./HaiImage";
 
@@ -15,6 +15,7 @@ function HaiButton(props: {
   label: string;
   disabled: boolean;
   class: string;
+  hoverable: boolean;
   onClick: () => void;
 }) {
   return (
@@ -26,13 +27,19 @@ function HaiButton(props: {
     >
       <HaiImage
         hai={props.hai}
-        class={`cursor-pointer hover:scale-105 transition-transform ${props.class}`}
+        class={`cursor-pointer transition-transform ${props.hoverable ? "hover:scale-105" : ""} ${props.class}`}
       />
     </button>
   );
 }
 
 export function TehaiDisplay(props: TehaiDisplayProps) {
+  // The next tile slides under the cursor after a discard, so wait for the pointer to move before highlighting it
+  const [hoverable, setHoverable] = createSignal(true);
+  const discardThen = (action: () => void) => () => {
+    setHoverable(false);
+    action();
+  };
   const tehaiButtons = (from: number, to?: number) => (
     <For each={props.tehai.slice(from, to)}>
       {(hai, i) => (
@@ -41,7 +48,8 @@ export function TehaiDisplay(props: TehaiDisplayProps) {
           label="捨てる"
           disabled={props.disabled}
           class="w-8 h-11 md:w-10 md:h-14"
-          onClick={() => props.onTedashi(from + i())}
+          hoverable={hoverable()}
+          onClick={discardThen(() => props.onTedashi(from + i()))}
         />
       )}
     </For>
@@ -54,28 +62,29 @@ export function TehaiDisplay(props: TehaiDisplayProps) {
           label="ツモ切り"
           disabled={props.disabled}
           class={`object-contain ${size}`}
-          onClick={() => props.onTsumogiri()}
+          hoverable={hoverable()}
+          onClick={discardThen(() => props.onTsumogiri())}
         />
       )}
     </Show>
   );
 
   return (
-    <>
+    <div class="contents" onPointerMove={() => setHoverable(true)}>
       {/* デスクトップ */}
-      <div class="hidden md:flex items-end gap-0 bg-[#0F2918] rounded-md p-2 border border-[#1A472A] w-fit">
+      <div class="hidden md:flex items-end gap-0 bg-base-300 rounded-md p-2 border border-base-100 w-fit">
         {tehaiButtons(0)}
         <div class="ml-1">{tsumoButton("w-10 h-14")}</div>
       </div>
 
       {/* モバイル */}
-      <div class="md:hidden bg-[#0F2918] rounded-md p-2 border border-[#1A472A] w-fit">
+      <div class="md:hidden bg-base-300 rounded-md p-2 border border-base-100 w-fit">
         <div class="grid grid-cols-7 gap-0">{tehaiButtons(0, 7)}</div>
         <div class="grid grid-cols-7 gap-0 mt-1">
           {tehaiButtons(7)}
           {tsumoButton("w-8 h-11")}
         </div>
       </div>
-    </>
+    </div>
   );
 }

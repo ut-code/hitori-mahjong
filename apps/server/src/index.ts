@@ -4,7 +4,7 @@ import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import * as v from "valibot";
-import { getAuth, getSessionUserId } from "./auth";
+import { getAuth } from "./auth";
 import { getDB } from "./db";
 import {
   GameError,
@@ -18,6 +18,8 @@ import {
   toGameState,
   tsumogiri,
 } from "./game";
+import { requireUser } from "./middleware";
+import { quiz } from "./quiz";
 
 const discardSchema = v.variant("intent", [
   v.object({
@@ -31,14 +33,8 @@ const finishKyokuSchema = v.object({
   intent: v.picklist(["agari", "ryukyoku"]),
 });
 
-const game = new Hono<{ Variables: { userId: string } }>()
-  .use(csrf())
-  .use(async (c, next) => {
-    const userId = await getSessionUserId(c.req.raw.headers);
-    if (!userId) throw new GameError("Unauthorized", 401);
-    c.set("userId", userId);
-    await next();
-  })
+const game = new Hono()
+  .use(requireUser)
   .post("/start", async (c) => {
     await startNewGame(getDB(), c.var.userId);
     return c.body(null, 204);
@@ -76,7 +72,10 @@ const game = new Hono<{ Variables: { userId: string } }>()
 const app = new Hono()
   .basePath("/api")
   .on(["GET", "POST"], "/auth/*", (c) => getAuth().handler(c.req.raw))
+  .use("/game/*", csrf())
+  .use("/quiz/*", csrf())
   .route("/game", game)
+  .route("/quiz", quiz)
   .onError((err, c) => {
     if (err instanceof HTTPException) return err.getResponse();
     if (err instanceof GameError) {
