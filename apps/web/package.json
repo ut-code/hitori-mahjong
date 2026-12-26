@@ -1,0 +1,32 @@
+{
+  "name": "@hitori-mahjong/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp build && vp preview",
+    "deploy": "vp build && wrangler deploy",
+    "typecheck": "tsrs --noEmit"
+  },
+  "dependencies": {
+    "@hitori-mahjong/core": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "@tanstack/solid-router": "2.0.0-rc.10",
+    "better-auth": "^1.6.10",
+    "hono": "^5.0.6",
+    "solid-js": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.0",
+    "@hitori-mahjong/server": "workspace:*",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tailwindcss/vite": "^4.1.13",
+    "@tanstack/router-plugin": "1.168.30",
+    "daisyui": "^5.3.10",
+    "tailwindcss": "^4.1.13",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

@@ -1,18 +1,17 @@
 .DS_Store
 .env
-/node_modules/
+node_modules/
 *.tsbuildinfo
 
-# TanStack Start
-/.tanstack/
-/.output/
-/dist/
+# Build
+.tanstack/
+dist/
 
 # Cloudflare
 .mf
 .wrangler
 .dev.vars*
-worker-configuration.d.ts
+**/worker-configuration.d.ts
 
 
 !.dev.vars.example

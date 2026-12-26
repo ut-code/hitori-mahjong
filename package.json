@@ -2,48 +2,51 @@
   "name": "hitori-mahjong",
   "private": true,
   "license": "AGPL-3.0-or-later",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "valibot": "^1.5.0",
+      "solid-js": "^2.0.0",
+      "@solidjs/web": "^2.0.0",
+      "wrangler": "^4.163.0",
+      "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
+      "vitest": "5.1.0",
+      "vite-plus": "1.6.0"
+    }
+  },
   "type": "module",
   "scripts": {
-    "build": "vp build",
-    "cf-typegen": "wrangler types",
-    "deploy": "pnpm run build && wrangler deploy",
-    "dev": "vp dev",
-    "postinstall": "pnpm run cf-typegen",
-    "preview": "pnpm run build && vp preview",
-    "typecheck": "pnpm run cf-typegen && tsrs --noEmit",
-    "test": "vp test run",
+    "dev": "bun --filter @hitori-mahjong/web dev",
+    "build": "bun --filter @hitori-mahjong/web build",
+    "preview": "bun --filter @hitori-mahjong/web preview",
+    "deploy": "bun --filter @hitori-mahjong/web deploy",
     "deploy:proxy": "wrangler deploy -c proxy/wrangler.jsonc",
+    "typecheck": "bun --filter '*' typecheck && tsrs --noEmit",
+    "test": "vp test run",
     "lint": "vp lint",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "prepare": "vp config"
   },
-  "dependencies": {
-    "@solidjs/web": "^2.0.0",
-    "@tanstack/solid-router": "2.0.0-rc.10",
-    "@tanstack/solid-start": "2.0.0-rc.10",
-    "better-auth": "^1.6.10",
-    "better-sqlite3": "^12.5.0",
-    "drizzle-orm": "^0.45.2",
-    "solid-js": "^2.0.0",
-    "valibot": "^1.5.0"
-  },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.0",
-    "@solidjs/vite-plugin": "^3.0.1",
-    "@tailwindcss/vite": "^4.1.13",
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^25.6.0",
-    "@types/uuid": "^11.0.0",
-    "daisyui": "^5.3.10",
-    "drizzle-kit": "^0.31.10",
-    "tailwindcss": "^4.1.13",
     "tsrs": "0.25.0-ts7.1.0-beta",
-    "uuid": "^13.0.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "^4.163.0"
+    "wrangler": "catalog:"
   },
-  "packageManager": "pnpm@12.16.1"
+  "overrides": {
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "packageManager": "bun@1.4.4",
+  "trustedDependencies": [
+    "better-sqlite3",
+    "esbuild",
+    "workerd"
+  ]
 }
