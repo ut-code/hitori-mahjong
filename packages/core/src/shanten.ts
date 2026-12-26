@@ -227,7 +227,7 @@ function calcShantenForTehai(tehaiIndex: TehaiIndex): number {
     }
 
     // Try to form shuntsu
-    if (value <= 6) {
+    if (kind < 3 && value <= 6) {
       const idx1 = kind * 9 + value;
       const idx2 = kind * 9 + value + 1;
       const idx3 = kind * 9 + value + 2;
