@@ -1,11 +1,11 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "c892be81-7cda-4764-ab2f-dd245ea83c97",
+  "id": "f10f6b9e-fe9e-4e44-8925-0418cd999ced",
   "prevId": "92a7db71-e48e-4619-a676-370530e6e241",
   "tables": {
-    "chinitsu_quiz": {
-      "name": "chinitsu_quiz",
+    "chinitsu_answer": {
+      "name": "chinitsu_answer",
       "columns": {
         "id": {
           "name": "id",
@@ -18,6 +18,76 @@
           "name": "user_id",
           "type": "text",
           "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "question_id": {
+          "name": "question_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "answer": {
+          "name": "answer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_correct": {
+          "name": "is_correct",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "answered_at": {
+          "name": "answered_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "chinitsu_answer_question_id_idx": {
+          "name": "chinitsu_answer_question_id_idx",
+          "columns": ["question_id"],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "chinitsu_answer_user_id_user_id_fk": {
+          "name": "chinitsu_answer_user_id_user_id_fk",
+          "tableFrom": "chinitsu_answer",
+          "tableTo": "user",
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "chinitsu_answer_question_id_chinitsu_question_id_fk": {
+          "name": "chinitsu_answer_question_id_chinitsu_question_id_fk",
+          "tableFrom": "chinitsu_answer",
+          "tableTo": "chinitsu_question",
+          "columnsFrom": ["question_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "chinitsu_question": {
+      "name": "chinitsu_question",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
           "notNull": true,
           "autoincrement": false
         },
@@ -34,54 +104,10 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
-        },
-        "answer": {
-          "name": "answer",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "is_correct": {
-          "name": "is_correct",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "answered_at": {
-          "name": "answered_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
-      "indexes": {
-        "chinitsu_quiz_user_id_idx": {
-          "name": "chinitsu_quiz_user_id_idx",
-          "columns": ["user_id", "kind"],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "chinitsu_quiz_user_id_user_id_fk": {
-          "name": "chinitsu_quiz_user_id_user_id_fk",
-          "tableFrom": "chinitsu_quiz",
-          "tableTo": "user",
-          "columnsFrom": ["user_id"],
-          "columnsTo": ["id"],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
+      "indexes": {},
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}

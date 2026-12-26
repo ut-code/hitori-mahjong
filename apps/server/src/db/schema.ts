@@ -80,8 +80,14 @@ export const kyoku = sqliteTable(
   ],
 );
 
-export const chinitsuQuiz = sqliteTable(
-  "chinitsu_quiz",
+export const chinitsuQuestion = sqliteTable("chinitsu_question", {
+  id: text("id").primaryKey(),
+  kind: text("kind", { enum: ["machi", "iishanten"] }).notNull(),
+  tehai: haiArray("tehai").notNull(),
+});
+
+export const chinitsuAnswer = sqliteTable(
+  "chinitsu_answer",
   {
     id: text("id")
       .primaryKey()
@@ -89,14 +95,14 @@ export const chinitsuQuiz = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
-    kind: text("kind", { enum: ["machi", "iishanten"] }).notNull(),
-    tehai: haiArray("tehai").notNull(),
-    answer: text("answer", { mode: "json" }).$type<number[]>(),
-    isCorrect: integer("is_correct", { mode: "boolean" }),
-    createdAt: integer("created_at", { mode: "timestamp" })
+    questionId: text("question_id")
+      .notNull()
+      .references(() => chinitsuQuestion.id, { onDelete: "cascade" }),
+    answer: text("answer", { mode: "json" }).$type<number[]>().notNull(),
+    isCorrect: integer("is_correct", { mode: "boolean" }).notNull(),
+    answeredAt: integer("answered_at", { mode: "timestamp" })
       .notNull()
       .$defaultFn(() => new Date()),
-    answeredAt: integer("answered_at", { mode: "timestamp" }),
   },
-  (table) => [index("chinitsu_quiz_user_id_idx").on(table.userId, table.kind)],
+  (table) => [index("chinitsu_answer_question_id_idx").on(table.questionId)],
 );

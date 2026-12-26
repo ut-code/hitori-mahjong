@@ -1,11 +1,28 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
+  CHINITSU_TILE_COUNTS,
   generateChinitsuQuiz,
   getTenpaiDiscards,
+  isAgari,
   getWaits,
   gradeIishanten,
   gradeMachi,
 } from "./chinitsu";
+
+describe("isAgari", () => {
+  it("accepts hands smaller than 14 tiles", () => {
+    expect(isAgari([3, 4, 5, 9, 9])).toBe(true);
+    expect(isAgari([1, 1])).toBe(true);
+  });
+
+  it("accepts chiitoitsu", () => {
+    expect(isAgari([1, 1, 2, 2, 3, 3, 5, 5, 6, 6, 8, 8, 9, 9])).toBe(true);
+  });
+
+  it("rejects a non-agari hand", () => {
+    expect(isAgari([1, 2, 4, 9, 9])).toBe(false);
+  });
+});
 
 describe("getWaits", () => {
   it("finds the nobetan wait", () => {
@@ -54,21 +71,27 @@ describe("grading", () => {
 });
 
 describe("generateChinitsuQuiz", () => {
-  it("generates machi questions with at least two waits", () => {
-    for (let i = 0; i < 20; i++) {
-      const { values } = generateChinitsuQuiz("machi");
-      expect(values).toHaveLength(13);
-      expect(getWaits(values).length).toBeGreaterThanOrEqual(2);
-    }
-  });
+  it.each(CHINITSU_TILE_COUNTS.machi)(
+    "generates %i-tile machi questions with two or more waits",
+    (count) => {
+      for (let i = 0; i < 10; i++) {
+        const values = generateChinitsuQuiz("machi", count);
+        expect(values).toHaveLength(count);
+        expect(getWaits(values).length).toBeGreaterThanOrEqual(2);
+      }
+    },
+  );
 
-  it("generates iishanten questions where the choice matters", () => {
-    for (let i = 0; i < 20; i++) {
-      const { values } = generateChinitsuQuiz("iishanten");
-      expect(values).toHaveLength(14);
-      const discards = getTenpaiDiscards(values);
-      expect(discards.length).toBeGreaterThanOrEqual(2);
-      expect(discards[0].totalRemaining).toBeGreaterThan(discards.at(-1)!.totalRemaining);
-    }
-  });
+  it.each(CHINITSU_TILE_COUNTS.iishanten)(
+    "generates %i-tile iishanten questions where the choice matters",
+    (count) => {
+      for (let i = 0; i < 10; i++) {
+        const values = generateChinitsuQuiz("iishanten", count);
+        expect(values).toHaveLength(count);
+        const discards = getTenpaiDiscards(values);
+        expect(discards.length).toBeGreaterThanOrEqual(2);
+        expect(discards[0].totalRemaining).toBeGreaterThan(discards.at(-1)!.totalRemaining);
+      }
+    },
+  );
 });
