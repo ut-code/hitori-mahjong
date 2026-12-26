@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { Hai, JihaiValue } from "./types/hai";
 import { constructHai } from "./hai";
-import { calculateShanten } from "./shanten";
+import { calculateShanten, shantenLabel } from "./shanten";
 import { tiles } from "./test-tiles";
 
 // Helper to create suhai tiles
@@ -771,5 +771,16 @@ describe("calculateShanten with tile notation", () => {
     "11223m456p789s55z9m",
   ])("does not treat %s as agari", (notation) => {
     expect(calculateShanten(tiles(notation)).isAgari).toBe(false);
+  });
+});
+
+describe("shantenLabel", () => {
+  it.each([
+    [-1, "和了"],
+    [0, "テンパイ"],
+    [1, "1シャンテン"],
+    [3, "3シャンテン"],
+  ])("labels %i as %s", (shanten, label) => {
+    expect(shantenLabel(shanten)).toBe(label);
   });
 });
