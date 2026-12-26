@@ -1,0 +1,11 @@
+{
+  "name": "@hitori-mahjong/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsrs --noEmit"
+  }
+}

@@ -4,17 +4,28 @@
 
 ## 技術スタック
 
-- **フレームワーク**: TanStack Start (SSR) + Solid 2
+- **フロントエンド**: Solid 2 (SPA) + TanStack Router
+- **API**: Hono
 - **スタイリング**: TailwindCSS + DaisyUI
-- **デプロイ**: Cloudflare Workers
+- **デプロイ**: Cloudflare Workers (SPA と API を 1 つの Worker で配信)
 - **データベース**: Cloudflare D1 (SQLite), Drizzle ORM
 - **認証**: Better-Auth (anonymous login)
+
+## 構成
+
+```
+apps/web/       Solid の SPA。vite.config.ts と wrangler.jsonc もここ
+apps/server/    Hono の API (/api/*)。D1 のスキーマとマイグレーションもここ
+packages/core/  和了・点数・向聴などの純粋な計算
+proxy/          mahjong.utcode.net から本体 Worker への中継
+```
 
 ## 開発
 
 ```bash
-pnpm install
-pnpm dev
+cp .env.example apps/web/.dev.vars
+bun install
+bun dev
 ```
 
 ## マイグレーション
@@ -22,15 +33,15 @@ pnpm dev
 ### ローカル
 
 ```bash
-pnpm drizzle-kit generate --name <migration_name>
-
-pnpm drizzle-kit migrate
+cd apps/server
+bun drizzle-kit generate --name <migration_name>
+bun drizzle-kit migrate
 ```
 
 ### Better-Auth
 
 ```bash
-pnpx auth generate --output ./app/lib/service/db/auth-schema.ts --adapter drizzle --dialect sqlite
+bunx auth generate --output ./apps/server/src/db/auth-schema.ts --adapter drizzle --dialect sqlite
 ```
 
 ### リモート (Production)
@@ -38,13 +49,15 @@ pnpx auth generate --output ./app/lib/service/db/auth-schema.ts --adapter drizzl
 main への push で GitHub Actions がデプロイ前に適用する。手で当てるときは以下。
 
 ```bash
-pnpm wrangler d1 migrations apply hitori-mahjong-db --remote
+cd apps/web
+bun wrangler d1 migrations apply hitori-mahjong-db --remote
 ```
 
 ## 牌山の seed
 
-`scripts/haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。
+`apps/server/scripts/haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。
 
 ```bash
-pnpm wrangler d1 execute hitori-mahjong-db --remote --file scripts/haiyama.sql
+cd apps/web
+bun wrangler d1 execute hitori-mahjong-db --remote --file ../server/scripts/haiyama.sql
 ```

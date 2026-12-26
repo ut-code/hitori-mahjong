@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "scripts", "drizzle.config.ts", "../web/worker-configuration.d.ts"],
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}
