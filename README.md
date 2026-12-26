@@ -55,9 +55,9 @@ bun wrangler d1 migrations apply hitori-mahjong-db --remote
 
 ## 牌山の seed
 
-`apps/server/scripts/haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。
+`apps/server/scripts/seed-haiyama.sql` は開発・検証用の牌山データです。D1 ではトランザクション文が使えないため、`BEGIN` / `COMMIT` は含めていません。
 
 ```bash
 cd apps/server
-bun wrangler d1 execute hitori-mahjong-db --remote --file scripts/haiyama.sql
+bun wrangler d1 execute hitori-mahjong-db --remote --file scripts/seed-haiyama.sql
 ```
