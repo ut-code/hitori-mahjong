@@ -8,6 +8,8 @@ import * as schema from "./db/schema";
 export function getAuth() {
   const auth = betterAuth({
     baseURL: env.BETTER_AUTH_URL,
+    // PR previews are served from per-version workers.dev subdomains, not BETTER_AUTH_URL
+    trustedOrigins: ["https://*-hitori-mahjong.tknkaa.workers.dev"],
     database: drizzleAdapter(getDB(), {
       provider: "sqlite",
       schema: schema,
